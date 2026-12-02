@@ -41,15 +41,6 @@ h3{font-weight:800!important;color:var(--ink)}
 .chip.hot{background:#fff;color:#0f766e;border-color:#fff;box-shadow:0 8px 18px -8px rgba(0,0,0,.35)}
 .by{margin-top:14px;font-size:.93rem;opacity:.96;color:#fff}
 
-/* ---------- language pill ---------- */
-[data-testid="stRadio"] [role="radiogroup"]{display:inline-flex;gap:4px;background:rgba(255,255,255,.9);padding:5px;border-radius:999px;
-  border:1px solid var(--line);box-shadow:0 10px 24px -16px rgba(37,99,235,.7)}
-[data-testid="stRadio"] label{padding:5px 18px;border-radius:999px;cursor:pointer;margin:0!important;transition:all .2s}
-[data-testid="stRadio"] label > div:first-child:not(:has(p)){display:none}
-[data-testid="stRadio"] label p{font-weight:800;color:var(--muted);margin:0}
-[data-testid="stRadio"] label:has(input:checked){background:var(--grad);box-shadow:0 8px 18px -8px rgba(37,99,235,.85)}
-[data-testid="stRadio"] label:has(input:checked) p{color:#fff}
-
 /* ---------- tabs ---------- */
 [data-baseweb="tab-list"]{gap:6px;background:rgba(255,255,255,.8);padding:6px;border-radius:18px;border:1px solid var(--line);
   box-shadow:0 12px 30px -20px rgba(37,99,235,.55);overflow-x:auto}
@@ -105,6 +96,20 @@ pre{unicode-bidi:plaintext}
 [data-testid="stTable"] th{background:#eef4ff;color:var(--ink)}
 hr{border-color:#e3ebf8!important}
 
+/* ---------- about ---------- */
+.about{display:grid;gap:14px}
+.sec{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 22px;box-shadow:0 18px 38px -30px rgba(15,23,42,.5)}
+.sec h4{margin:0 0 10px!important;padding:0!important;font-size:1.08rem!important;font-weight:800!important;color:var(--ink)!important;display:flex;align-items:center;gap:10px}
+.sec h4:before{content:"";width:6px;height:20px;border-radius:6px;background:var(--grad);flex:none}
+.sec p{margin:0 0 8px;line-height:1.95;color:#23365c}
+.sec ul{margin:0;padding-inline-start:1.3rem}
+.sec li{line-height:1.95;color:#23365c;margin-bottom:2px}
+.formula{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 14px;background:linear-gradient(135deg,#f3f8ff,#f6f0ff);
+  border:1px dashed #c7d7f5;border-radius:14px;padding:10px 14px;margin:8px 0}
+.formula .f-name{font-weight:700;color:var(--ink)}
+.formula .f-expr{direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;color:#1d4ed8;
+  background:#fff;border:1px solid var(--line);border-radius:10px;padding:4px 14px;white-space:nowrap}
+
 /* ---------- contact card ---------- */
 .contact{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:22px 24px;border-radius:26px;
   background:linear-gradient(135deg,#0b1b3a,#1b2a5c 58%,#3b2a7a);color:#fff;box-shadow:0 26px 52px -28px rgba(11,27,58,.95);margin-top:12px}
@@ -135,6 +140,8 @@ CSS_RTL = """
 <style>
 [data-testid="stMain"],.block-container{direction:rtl;text-align:right}
 [data-baseweb="tab-list"]{direction:rtl}
+[data-testid="stCaptionContainer"],[data-testid="stAlert"],[data-testid="stMarkdownContainer"]{text-align:start}
+[data-testid="stSelectbox"],[data-testid="stTextInput"]{direction:rtl}
 [data-testid="stCode"],[data-testid="stCodeBlock"]{direction:ltr}
 pre,code{text-align:start}
 </style>

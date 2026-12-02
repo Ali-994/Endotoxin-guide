@@ -45,7 +45,9 @@ def parse_num(text):
 
 
 # ---------------------------------------------------------------- units
-UNITS = ["mg", "mcg", "g", "Unit"]
+CONC_UNITS = ["mg", "mcg", "g", "Unit", "mEq"]          # concentration units (per mL)
+EL_UNITS = CONC_UNITS + ["mL"]                           # EL may also be given per mL (EU/mL)
+UNITS = CONC_UNITS                                       # backward compatible name
 _TO_MCG = {"g": 1e6, "mg": 1e3, "mcg": 1.0}
 
 
@@ -75,7 +77,12 @@ def fmt(x, sig=4):
 
 # ---------------------------------------------------------------- calculations
 def working_limit(el, el_unit, conc, conc_unit):
-    """EL (EU/el_unit) x conc (conc_unit/mL) -> (EU/mL, conc converted to el_unit/mL)."""
+    """EL (EU/el_unit) x conc (conc_unit/mL) -> (EU/mL, conc converted to el_unit/mL).
+
+    When EL is already per mL (el_unit == "mL") it *is* the working limit; no concentration is needed.
+    """
+    if el_unit == "mL":
+        return el, None
     c = convert(conc, conc_unit, el_unit)
     return el * c, c
 

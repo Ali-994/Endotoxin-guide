@@ -49,3 +49,14 @@ def test_fmt_never_zero_for_small_values():
     assert E.fmt(0.00001234) == "0.00001234"
     assert E.fmt(174.75) == "174.8" or E.fmt(174.75) == "174.7"
     assert E.fmt(float("inf")) == "—"
+
+
+def test_el_per_ml_needs_no_concentration():
+    wl, c = E.working_limit(0.25, "mL", None, "mg")
+    assert wl == 0.25 and c is None
+
+
+def test_meq_only_matches_itself():
+    assert E.convert(3, "mEq", "mEq") == 3
+    with pytest.raises(ValueError):
+        E.convert(3, "mEq", "mg")
