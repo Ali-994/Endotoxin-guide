@@ -18,10 +18,6 @@ VERSION = "3.2"
 RELEASED = {"ar": "كانون الأول 2026", "en": "December 2026"}
 YEAR = "2026"
 AUTHOR_NAME = "Ali Al-Moustafa"
-AUTHOR_TITLE = {
-    "ar": "مستشار إدارة الجودة — الصناعات الدوائية",
-    "en": "Quality Management Consultant — Pharmaceutical Manufacturing",
-}
 EMAIL = "ali994moustafa@gmail.com"
 WHATSAPP_NUMBER = "963969435400"          # international format, digits only (used in the wa.me link)
 
@@ -305,7 +301,7 @@ _b2.button("English", key="lang_en", type="primary" if LANG == "en" else "second
 st.markdown(design.CSS + (design.CSS_RTL if LANG == "ar" else ""), unsafe_allow_html=True)
 st.markdown(
     design.hero(t("title"), t("subtitle"), [t("method_name"), t("ref_usp"), t("ref_ph")],
-                t("by_pre"), AUTHOR_NAME, AUTHOR_TITLE[LANG]),
+                t("by_pre"), AUTHOR_NAME),
     unsafe_allow_html=True,
 )
 
@@ -739,7 +735,7 @@ def tab_log():
 ABOUT = {
     "ar": [
         ("ما هذه الأداة؟", [
-            ("p", "أداة مجانية لحساب **حد الذيفان الداخلي** و**الحد التشغيلي** و**أقصى تمديد صالح** في فحص الذيفانات الداخلية الجرثومية بطريقة التخثّر الهلامي. من تطوير وملكية {a} — {r}."),
+            ("p", "أداة مجانية لحساب **حد الذيفان الداخلي** و**الحد التشغيلي** و**أقصى تمديد صالح** في فحص الذيفانات الداخلية الجرثومية بطريقة التخثّر الهلامي. من تطوير وملكية {a}."),
         ]),
         ("المعادلات", [
             ("formula", "حد الذيفان (EU لكل وحدة)", "EL = K ÷ M"),
@@ -774,7 +770,7 @@ ABOUT = {
     ],
     "en": [
         ("What is this tool?", [
-            ("p", "A free tool to calculate **Endotoxin Limit (EL)**, **working limit** and **MVD** for the Bacterial Endotoxins test (Gel-clot method). Developed and owned by {a} — {r}."),
+            ("p", "A free tool to calculate **Endotoxin Limit (EL)**, **working limit** and **MVD** for the Bacterial Endotoxins test (Gel-clot method). Developed and owned by {a}."),
         ]),
         ("Formulas", [
             ("formula", "Endotoxin Limit (EU per unit)", "EL = K ÷ M"),
@@ -820,7 +816,7 @@ def _inline(text):
 
 
 def about_html():
-    fmt = dict(a=AUTHOR_NAME, r=AUTHOR_TITLE[LANG], n=len(DB_NAMES))
+    fmt = dict(a=AUTHOR_NAME, n=len(DB_NAMES))
     out = [f'<div class="about" dir="{"rtl" if LANG == "ar" else "ltr"}">']
     for title, blocks in ABOUT[LANG]:
         out.append(f'<div class="sec"><h4>{_inline(title)}</h4>')
@@ -849,7 +845,7 @@ for tab, fn in zip(tabs, (tab_single, tab_combo, tab_dose, tab_limits, tab_log, 
         fn()
 
 st.markdown(
-    design.contact(AUTHOR_NAME, AUTHOR_TITLE[LANG], EMAIL, WHATSAPP_NUMBER, t("wa"), t("mail"),
+    design.contact(AUTHOR_NAME, EMAIL, WHATSAPP_NUMBER, t("wa"), t("mail"),
                    t("copy", y=YEAR, a=AUTHOR_NAME, v=VERSION)),
     unsafe_allow_html=True,
 )

@@ -66,18 +66,19 @@ button[data-baseweb="tab"][aria-selected="true"] p{color:#fff}
 
 /* ---------- buttons ---------- */
 [data-testid="stBaseButton-primary"],[data-testid="stBaseButton-secondary"]{border-radius:14px;font-weight:800;padding:.65rem 1.2rem;
-  transition:transform .18s,box-shadow .25s,background-position .5s,border-color .2s}
+  transition:box-shadow .25s,background-position .5s,border-color .2s,filter .2s}
 [data-testid="stBaseButton-primary"]{background:linear-gradient(120deg,#0d9488,#2563eb,#7c3aed);background-size:220% 100%;color:#fff;border:0;
   box-shadow:0 14px 28px -12px rgba(37,99,235,.8);animation:glow 3.4s ease-in-out infinite}
 [data-testid="stBaseButton-primary"] p{color:#fff;font-weight:800}
-[data-testid="stBaseButton-primary"]:hover{background-position:100% 0;transform:translateY(-3px) scale(1.025);
-  box-shadow:0 20px 36px -12px rgba(124,58,237,.75);color:#fff}
-[data-testid="stBaseButton-primary"]:active{transform:translateY(0) scale(.98)}
+[data-testid="stBaseButton-primary"]:hover{background-position:100% 0;filter:brightness(1.07);
+  box-shadow:0 18px 38px -10px rgba(124,58,237,.85);color:#fff}
+[data-testid="stBaseButton-primary"]:active{filter:brightness(.94);box-shadow:inset 0 3px 10px rgba(11,27,58,.35)}
 [data-testid="stBaseButton-secondary"]{background:#fff;border:1.5px solid #c7d7f5}
 [data-testid="stBaseButton-secondary"] p{color:var(--blue);font-weight:800}
 [data-testid="stBaseButton-secondary"]:hover{border-color:var(--blue);background:linear-gradient(120deg,#eef6ff,#f3edff);
-  transform:translateY(-2px);box-shadow:0 14px 26px -16px rgba(37,99,235,.7)}
-[data-testid="stBaseButton-secondary"]:disabled{opacity:.5;transform:none;box-shadow:none}
+  box-shadow:0 14px 26px -14px rgba(37,99,235,.75)}
+[data-testid="stBaseButton-secondary"]:active{background:#e4ecff;box-shadow:inset 0 2px 8px rgba(37,99,235,.25)}
+[data-testid="stBaseButton-secondary"]:disabled{opacity:.5;box-shadow:none}
 
 /* ---------- results ---------- */
 [data-testid="stMetric"]{position:relative;overflow:hidden;background:linear-gradient(160deg,#fff,#f1f6ff);border:1px solid var(--line);
@@ -117,11 +118,11 @@ hr{border-color:#e3ebf8!important}
 .contact .who span{display:block;opacity:.82;font-size:.86rem;margin-top:4px;color:#fff}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
 .btn{display:inline-flex;align-items:center;gap:9px;padding:11px 19px;border-radius:14px;font-weight:800;text-decoration:none!important;color:#fff!important;
-  transition:transform .18s,box-shadow .2s,filter .2s}
+  transition:box-shadow .2s,filter .2s}
 .btn svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .btn.wa{background:linear-gradient(135deg,#25d366,#0f9b7a);box-shadow:0 14px 26px -12px rgba(15,155,122,.95)}
 .btn.mail{background:linear-gradient(135deg,#38bdf8,#4f46e5);box-shadow:0 14px 26px -12px rgba(79,70,229,.95)}
-.btn:hover{transform:translateY(-3px) scale(1.04);filter:brightness(1.08)}
+.btn:hover{filter:brightness(1.1);box-shadow:0 18px 34px -10px rgba(37,99,235,.9)}
 .copy{text-align:center;color:var(--muted);font-size:.84rem;margin:16px 0 0}
 
 @keyframes shift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
@@ -151,21 +152,21 @@ _WA = '<svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.
 _MAIL = '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7.5 8.5 6 8.5-6"/></svg>'
 
 
-def hero(title, subtitle, chips, by_pre, name, role):
+def hero(title, subtitle, chips, by_pre, name):
     chips_html = "".join(
         f'<span class="chip{" hot" if i == 0 else ""}">{_e(c)}</span>' for i, c in enumerate(chips)
     )
     return (
         '<div class="hero"><div class="orb o1"></div><div class="orb o2"></div><div class="hero-inner">'
         f'<div class="chips">{chips_html}</div><h1>{_e(title)}</h1><p>{_e(subtitle)}</p>'
-        f'<div class="by">{_e(by_pre)} <b>{_e(name)}</b> — {_e(role)}</div></div></div>'
+        f'<div class="by">{_e(by_pre)} <b>{_e(name)}</b></div></div></div>'
     )
 
 
-def contact(name, role, email, wa_number, wa_label, mail_label, copy_line):
+def contact(name, email, wa_number, wa_label, mail_label, copy_line):
     return (
         '<div class="contact">'
-        f'<div class="who"><b>{_e(name)}</b><span>{_e(role)}</span></div>'
+        f'<div class="who"><b>{_e(name)}</b></div>'
         '<div class="btns">'
         f'<a class="btn wa" href="https://wa.me/{_e(wa_number)}" target="_blank" rel="noopener">{_WA}{_e(wa_label)}</a>'
         f'<a class="btn mail" href="mailto:{_e(email)}">{_MAIL}{_e(mail_label)}</a>'
